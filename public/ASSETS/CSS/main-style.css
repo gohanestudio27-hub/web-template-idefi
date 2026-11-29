@@ -1,0 +1,225 @@
+/* Shared styles and desktop layout. */
+:root {
+    --primary_color: #2457c5;
+    --text_color: #1e293b;
+    --muted_color: #526175;
+    --background_color: #f5f7fb;
+    --border_color: #dbe2ed;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--background_color);
+    color: var(--text_color);
+    font-family: "Segoe UI", Arial, sans-serif;
+    line-height: 1.65;
+}
+
+h1, h2, h3, p { margin: 0 0 14px; }
+h1 { font-size: clamp(32px, 4vw, 48px); line-height: 1.2; }
+h2 { font-size: 28px; line-height: 1.3; }
+h3 { font-size: 19px; }
+p, address { color: var(--muted_color); }
+a { color: inherit; text-decoration: none; }
+address { font-style: normal; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; }
+
+.page_container {
+    width: min(1100px, 90%);
+    margin-inline: auto;
+}
+
+#main_header {
+    background: #ffffff;
+    border-bottom: 1px solid var(--border_color);
+}
+
+.header_space {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    padding-block: 20px;
+}
+
+.navigation_space {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer_space {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.brand_name { color: var(--primary_color); font-size: 20px; font-weight: 700; }
+.navigation_space a, .footer_space a { padding-block: 10px; }
+
+.hero_space {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: center;
+    gap: 48px;
+    padding-block: 64px;
+}
+
+.section_label {
+    margin-bottom: 10px;
+    color: var(--primary_color);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.main_button {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 12px 24px;
+    background: var(--primary_color);
+    color: #ffffff;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.main_button:hover { background: #1d459a; text-decoration: none; }
+
+.content_section { padding-block: 40px; }
+.section_heading { margin-bottom: 24px; }
+#business_description { max-width: 850px; }
+
+.cards_space {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.gallery_space {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.contact_space {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.content_card {
+    padding: 26px;
+    background: #ffffff;
+    border: 1px solid var(--border_color);
+    border-radius: 12px;
+    overflow-wrap: anywhere;
+}
+
+.content_card p:last-child { margin-bottom: 0; }
+
+.image_placeholder, .business_image {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: 12px;
+}
+
+.image_placeholder {
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: #eaf0fa;
+    color: var(--muted_color);
+    border: 1px dashed #94a3b8;
+    text-align: center;
+}
+
+.business_image { 
+    display: block;
+     object-fit: cover;
+     }
+
+.contact_list { 
+    margin: 0; 
+    padding: 0; 
+    list-style: none; 
+    color: var(--muted_color); 
+}
+
+.contact_list li + li { 
+    margin-top: 10px; 
+}
+
+.hours_title { 
+    margin-top: 0px; 
+}
+
+#hours_card {
+    background-color: #fef3c7;
+    color: #1e293b;
+    transition: background-color 2s ease, color 2s ease;
+}
+
+#hours_card p {
+    color: inherit;
+}
+
+#current_time {
+    font-size: 38px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.local_time_label {
+    font-size: 13px;
+    margin-bottom: 20px;
+}
+
+.address_space {
+    width: min(1100px, 90%);
+}
+
+.where_space {
+    text-align: center;
+    width: 100%;
+}
+
+#location_space {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    margin-block: 24px;
+}
+
+.map_size {
+    display: block;
+    width: 100%;
+    height: 320px;
+    border: 0;
+    border-radius: 12px;
+}
+
+/* Remplace this if store not have image in google street view */
+/* .location_image {
+    object-fit: cover;
+} */
+
+#main_footer {
+    margin-top: 40px;
+    padding-block: 24px;
+    background: #ffffff;
+    border-top: 1px solid var(--border_color);
+}
+
+.footer_space p { 
+    margin: 0; 
+}
+
+
+
