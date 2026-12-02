@@ -122,6 +122,10 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     overflow-wrap: anywhere;
 }
 
+.title_section{
+    text-align: center;
+}
+
 .content_card p:last-child { margin-bottom: 0; }
 
 .image_placeholder, .business_image {

@@ -24,7 +24,6 @@
     <main>
         <section id="home_section" class="page_container hero_space">
             <div>
-                <p class="section_label">Bienvenidos</p>
                 <h1 id="business_title">Una frase que represente a tu negocio</h1>
                 <p id="business_summary">Una presentación breve de los productos o servicios que ofreces y de lo que tus clientes pueden encontrar aquí.</p>
                 <a id="btn_contact" class="main_button" href="#contact_section">Contactar</a>
@@ -34,7 +33,6 @@
         </section>
 
         <section id="about_section" class="page_container content_section">
-            <p class="section_label">Conócenos</p>
             <h2>Sobre el negocio</h2>
             <!-- Keep this ID when connecting the future administrator. -->
             <p id="business_description">Descripción del negocio: qué hace, a quién atiende y qué lo caracteriza.</p>
@@ -43,8 +41,7 @@
         <!-- Optional: rename this section to Products, Services or Packages in Spanish. -->
         <section id="offers_section" class="page_container content_section">
             <div class="section_heading">
-                <p class="section_label">Nuestra propuesta</p>
-                <h2 id="offers_title">Productos o servicios</h2>
+                <h2 id="offers_title" class="title_section">Productos o servicios</h2>
             </div>
             <div class="cards_space">
                 <article class="content_card">
@@ -64,8 +61,7 @@
 
         <section id="gallery_section" class="page_container content_section">
             <div class="section_heading">
-                <p class="section_label">Nuestro trabajo</p>
-                <h2>Imágenes del negocio</h2>
+                <h2 class="title_section">Imágenes del negocio</h2>
             </div>
             <!-- Replace each placeholder with an img and a descriptive Spanish alt. -->
             <div class="gallery_space">
@@ -115,13 +111,12 @@
 
         <div id="location_space">
             <div id="street_view_space">
-                <iframe
-                    class="map_size"
-                    src="https://maps.app.goo.gl/uNtQy8Em2N1MXeoZ8"
-                    title="Vista del negocio"
-                    loading="lazy"
-                    allowfullscreen>
-                </iframe>
+            <iframe 
+            class="map_size"
+            src="https://www.google.com/maps/embed?pb=!4v1796168274576!6m8!1m7!1s9fe4PKKLb9QidKJJwcMTRQ!2m2!1d-34.64130364710458!2d-71.36769807636442!3f57.27996120567131!4f-1.6912039416642841!5f0.7820865974627469" 
+               allowfullscreen loading="lazy" 
+                referrerpolicy="strict-origin-when-cross-origin">
+            </iframe>
             </div>
             <div id="map_space">
                 <iframe
