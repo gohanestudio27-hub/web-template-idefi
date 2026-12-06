@@ -1,17 +1,59 @@
 <?php
 
-$action = $_GET['action'] ?? 'main-page';
+$action = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 
-switch($action){
+if ($action === '') {
+    $action = 'main-page';
+}
+
+function get_json_data(): ?array {
+
+    $rutaArchivo = __DIR__ . '/../storage/store.json';
+
+    $content_json = file_get_contents($rutaArchivo);
+
+    if ($content_json === false) {
+        http_response_code(500);
+        echo 'No se pudo cargar la información del negocio.';
+        return null;
+    }
+
+    try {
+        return json_decode($content_json, true, 512, JSON_THROW_ON_ERROR);
+
+    } catch (JsonException $e) {
+        http_response_code(500);
+        echo 'El archivo de información del negocio tiene un formato inválido.';
+        return null;
+    }
+}
+
+switch ($action) {
 
     case 'main-page':
-        require_once '../app/view/main-page.php';
+
+        $store = get_json_data();
+
+        if ($store === null) {
+            break;
+        }
+
+        require_once __DIR__ . '/../app/view/main-page.php';
+        break;
+
+    case 'admin':
+
+        $store = get_json_data();
+
+        if ($store === null) {
+            break;
+        }
+
+        require_once __DIR__ . '/../app/view/admin-page.php';
         break;
 
     default:
         http_response_code(404);
-        echo "page not found";
+        echo 'page not found';
         break;
 }
-
-?>

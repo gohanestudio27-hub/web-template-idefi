@@ -1,0 +1,42 @@
+/* Load after main-style.css. */
+@media (max-width: 800px) {
+    .header_space {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+
+    .navigation_space { gap: 8px 18px; }
+    .hero_space { gap: 28px; }
+    .cards_space { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 600px) {
+    .hero_space, .gallery_space, .contact_space {
+        grid-template-columns: 1fr;
+    }
+
+    .hero_space { padding-block: 36px; }
+    .content_section { padding-block: 28px; }
+    .content_card { padding: 22px; }
+    h1 { font-size: 32px; }
+    h2 { font-size: 25px; }
+
+    .footer_space {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+}
+
+@media (max-width: 768px) {
+
+    #location_space {
+        grid-template-columns: 1fr;
+    }
+
+    .map_size {
+        height: 250px;
+    }
+
+}

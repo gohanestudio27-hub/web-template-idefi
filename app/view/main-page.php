@@ -1,22 +1,40 @@
+<?php
+
+$business = $store[0] ?? [];
+$products = $store[1]['product_service'] ?? [];
+$gallery = $store[2] ?? [];
+$contact = $store[3] ?? [];
+$location = $store[4] ?? [];
+
+$escape = static function (string $value): string {
+    return htmlspecialchars($value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
+};
+
+?>
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>tu-negocio</title>
-    <meta name="description" content="Presentación y contacto del negocio.">
+
+    <title><?= $escape($business['store_name'] ?? '') ?></title>
+    <meta name="description" content="<?= $escape($business['description'] ?? '') ?>">
+
     <link rel="stylesheet" href="ASSETS/CSS/main-style.css">
     <link rel="stylesheet" href="ASSETS/CSS/mobile-style.css">
 </head>
 <body>
     <header id="main_header">
         <div class="page_container header_space">
-            <a id="business_name" class="brand_name" href="#home_section">Nombre del negocio</a>
+            <a id="business_name" class="brand_name element_edit" href="#">
+                <?= $escape($business['store_name'] ?? '') ?>
+            </a>
+
             <nav class="navigation_space" aria-label="Navegación principal">
                 <a href="#about_section">Nosotros</a>
                 <a href="#offers_section">Qué ofrecemos</a>
                 <a href="#contact_section">Contacto</a>
-                <a href="#address_section">Direccion</a>
+                <a href="#address_section">Dirección</a>
             </nav>
         </div>
     </header>
@@ -24,38 +42,50 @@
     <main>
         <section id="home_section" class="page_container hero_space">
             <div>
-                <h1 id="business_title">Una frase que represente a tu negocio</h1>
-                <p id="business_summary">Una presentación breve de los productos o servicios que ofreces y de lo que tus clientes pueden encontrar aquí.</p>
+                <h1 id="business_title" class="element_edit"><?= $escape($business['store_name_page'] ?? '') ?></h1>
+                <p id="business_summary"><?= $escape($business['description'] ?? '') ?></p>
                 <a id="btn_contact" class="main_button" href="#contact_section">Contactar</a>
             </div>
-            <!-- Replace this placeholder with an img using class="business_image". -->
+
             <div class="image_placeholder hero_image">Imagen principal del negocio</div>
         </section>
 
         <section id="about_section" class="page_container content_section">
-            <h2>Sobre el negocio</h2>
-            <!-- Keep this ID when connecting the future administrator. -->
-            <p id="business_description">Descripción del negocio: qué hace, a quién atiende y qué lo caracteriza.</p>
+            <h2>Más información sobre tu negocio</h2>
+            <p id="business_description"><?= $escape($business['more_information'] ?? '') ?></p>
         </section>
 
-        <!-- Optional: rename this section to Products, Services or Packages in Spanish. -->
         <section id="offers_section" class="page_container content_section">
             <div class="section_heading">
                 <h2 id="offers_title" class="title_section">Productos o servicios</h2>
             </div>
+
             <div class="cards_space">
-                <article class="content_card">
-                    <h3 id="offer_1_title">Producto o servicio 1</h3>
-                    <p id="offer_1_description">Descripción breve de lo que se ofrece.</p>
-                </article>
-                <article class="content_card">
-                    <h3 id="offer_2_title">Producto o servicio 2</h3>
-                    <p id="offer_2_description">Descripción breve de lo que se ofrece.</p>
-                </article>
-                <article class="content_card">
-                    <h3 id="offer_3_title">Producto o servicio 3</h3>
-                    <p id="offer_3_description">Descripción breve de lo que se ofrece.</p>
-                </article>
+                <?php foreach ($products as $index => $product): ?>
+                    <?php
+                    $number = $index + 1;
+                    $title = $product["product_service_title_$number"] ?? '';
+                    $description = $product["product_service_description_$number"] ?? '';
+                    $image = $product["product_service_img_$number"] ?? '';
+                    ?>
+
+                    <article class="content_card">
+                        <h3 id="offer_<?= $number ?>_title" class="offer_title">
+                            <?= $escape($title) ?>
+                        </h3>
+
+                        <?php if ($image !== ''): ?>
+                            <img class="offer_image"
+                                 src="<?= $escape($image) ?>"
+                                 alt="<?= $escape($title) ?>"
+                                 loading="lazy">
+                        <?php endif; ?>
+
+                        <p id="offer_<?= $number ?>_description">
+                            <?= $escape($description) ?>
+                        </p>
+                    </article>
+                <?php endforeach; ?>
             </div>
         </section>
 
@@ -63,11 +93,21 @@
             <div class="section_heading">
                 <h2 class="title_section">Imágenes del negocio</h2>
             </div>
-            <!-- Replace each placeholder with an img and a descriptive Spanish alt. -->
+
             <div class="gallery_space">
-                <div class="image_placeholder">Imagen 1</div>
-                <div class="image_placeholder">Imagen 2</div>
-                <div class="image_placeholder">Imagen 3</div>
+                <?php $image_number = 0; ?>
+                <?php foreach ($gallery as $image): ?>
+                    <?php $image_number++; ?>
+
+                    <?php if ($image !== ''): ?>
+                        <img class="business_image"
+                             src="<?= $escape($image) ?>"
+                             alt="Imagen <?= $image_number ?> del negocio"
+                             loading="lazy">
+                    <?php else: ?>
+                        <div class="image_placeholder">Imagen <?= $image_number ?></div>
+                    <?php endif; ?>
+                <?php endforeach; ?>
             </div>
         </section>
 
@@ -76,75 +116,71 @@
                 <p class="section_label">Encuéntranos</p>
                 <h2>Ubicación y contacto</h2>
             </div>
+
             <div class="contact_space">
                 <div class="content_card">
                     <h3>Hablemos</h3>
-                    <!-- Editable text; add tel, mailto and WhatsApp links with real data later. -->
                     <ul class="contact_list">
-                        <li id="business_phone">Teléfono: por definir</li>
-                        <li id="business_whatsapp">WhatsApp: por definir</li>
-                        <li id="business_email">Correo: por definir</li>
-                        <li id="business_social">Redes sociales: por definir</li>
+                        <li id="business_phone">Teléfono: <?= $escape($contact['phone_number'] ?? '') ?></li>
+                        <li id="business_whatsapp">WhatsApp: <?= $escape($contact['whatsapp'] ?? '') ?></li>
+                        <li id="business_email">Correo: <?= $escape($contact['gmail'] ?? '') ?></li>
+                        <li id="business_social">Redes sociales: <?= $escape($contact['social_media'] ?? '') ?></li>
                     </ul>
                 </div>
+
                 <div id="hours_card" class="content_card">
-                  <h3 class="hours_title">Horario de atención</h3>
-                   <div id="current_time"></div>
+                    <h3 class="hours_title">Horario de atención</h3>
+                    <div id="current_time"></div>
                     <p class="local_time_label">Hora local del negocio</p>
-                    <p id="business_hours">
-                   Días y horas de atención del negocio.</p>
+                    <p id="business_hours"><?= $escape($contact['schedule_days'] ?? '') ?></p>
                 </div>
             </div>
-           
         </section>
+
         <section id="address_section" class="page_container content_section address_space">
+            <div id="address_map" class="content_card where_space">
+                <h2>Dónde estamos</h2>
+                <p id="business_address"><?= $escape($contact['Region_commune_street'] ?? '') ?></p>
 
-      <div id="address_map" class="content_card where_space">
-        <h2>Dónde estamos</h2>
-        <p id="business_address">Región, comuna, calle</p>
+                <div id="location_space">
+                    <div id="street_view_space">
+                        <?php if (!empty($location['google_street_view'])): ?>
+                            <iframe class="map_size"
+                                    src="<?= $escape($location['google_street_view']) ?>"
+                                    title="Vista de la calle del negocio"
+                                    loading="lazy"
+                                    referrerpolicy="strict-origin-when-cross-origin"
+                                    allowfullscreen></iframe>
+                        <?php endif; ?>
+                    </div>
 
-        <!-- Remplace this if store not have image in google street view -->
-              <!-- <img
-                 class="map_size location_image"
-                 src="ASSETS/IMG/business_facade.jpg"
-                 alt="Fachada del negocio"> -->
-
-        <div id="location_space">
-            <div id="street_view_space">
-            <iframe 
-            class="map_size"
-            src="https://www.google.com/maps/embed?pb=!4v1796168274576!6m8!1m7!1s9fe4PKKLb9QidKJJwcMTRQ!2m2!1d-34.64130364710458!2d-71.36769807636442!3f57.27996120567131!4f-1.6912039416642841!5f0.7820865974627469" 
-               allowfullscreen loading="lazy" 
-                referrerpolicy="strict-origin-when-cross-origin">
-            </iframe>
-            </div>
-            <div id="map_space">
-                <iframe
-                    class="map_size"
-                    src="https://maps.google.com/maps?q=Plaza+de+Armas+Santa+Cruz+Chile&z=17&output=embed"
-                    title="Ubicación del negocio"
-                    loading="lazy"
-                    allowfullscreen>
-                </iframe>
+                    <div id="map_space">
+                        <?php if (!empty($location['google_maps'])): ?>
+                            <iframe class="map_size"
+                                    src="<?= $escape($location['google_maps']) ?>"
+                                    title="Ubicación del negocio"
+                                    loading="lazy"
+                                    allowfullscreen></iframe>
+                        <?php endif; ?>
+                    </div>
                 </div>
-        </div>
-        <a id="btn_directions" class="main_button"
-           href="URL_GOOGLE_MAPS_DIRECTIONS"
-           target="_blank"
-           rel="noopener noreferrer">
-            Cómo llegar
-        </a>
-      </div>
 
-       </section>
+                <?php if (!empty($location['google_directions'])): ?>
+                    <a id="btn_directions" class="main_button"
+                       href="<?= $escape($location['google_directions']) ?>"
+                       target="_blank" rel="noopener noreferrer">Cómo llegar</a>
+                <?php endif; ?>
+            </div>
+        </section>
     </main>
 
     <footer id="main_footer">
         <div class="page_container footer_space">
-            <p>Nombre del negocio</p>
+            <p><?= $escape($business['store_name'] ?? '') ?></p>
             <a href="#home_section">Volver al inicio ↑</a>
         </div>
     </footer>
+
     <script src="ASSETS/JS/hours_card.js"></script>
 </body>
 </html>
