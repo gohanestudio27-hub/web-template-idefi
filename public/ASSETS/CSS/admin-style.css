@@ -1,14 +1,17 @@
 /* Shared styles and desktop layout. */
+
 :root {
     --primary_color: #2457c5;
     --text_color: #1e293b;
     --muted_color: #526175;
     --background_color: #f5f7fb;
     --border_color: #c6ccd5;
-    --edit_color: red
+    --edit_color: red;
 }
 
-* { box-sizing: border-box; }
+* {
+    box-sizing: border-box;
+}
 
 body {
     margin: 0;
@@ -47,43 +50,6 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     position: static;
 }
 
-#business_name {
-    position: relative; 
-    padding: 0;       
-}
-
-
-
-#business_name::before {
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    left: -20px;       
-    right: -20px;
-    box-shadow: inset 0 0 0 4px var(--edit_color);      
-    pointer-events: none; 
-}
-
-#top_store_information {
-    position: relative; 
-    padding: 0; 
-}
-
-#top_store_information::before {
-
-    content: "";
-    position: absolute;
-    top: 0;
-    bottom: -10px;
-    left: -20px;       
-    right: -0px;
-    box-shadow: inset 0 0 0 4px var(--edit_color);      
-    pointer-events: none; 
-}
-
-
-
 .navigation_space {
     display: flex;
     align-items: center;
@@ -91,7 +57,6 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     flex-wrap: wrap;
     gap: 40px;
     font-size: 17px;
-
 }
 
 .footer_space {
@@ -101,8 +66,15 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     gap: 24px;
 }
 
-.brand_name { color: var(--primary_color); font-size: 35px; font-weight: 700; }
-.navigation_space a, .footer_space a { padding-block: 10px; }
+.brand_name {
+    color: var(--primary_color);
+    font-size: 35px;
+    font-weight: 700;
+}
+
+.navigation_space a, .footer_space a {
+    padding-block: 10px;
+}
 
 .hero_space {
     display: grid;
@@ -131,11 +103,22 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     font-weight: 600;
 }
 
-.main_button:hover { background: #1d459a; text-decoration: none; }
+.main_button:hover {
+    background: #1d459a;
+    text-decoration: none;
+}
 
-.content_section { padding-block: 40px; }
-.section_heading { margin-bottom: 24px; }
-#business_description { max-width: 850px; }
+.content_section {
+    padding-block: 40px;
+}
+
+.section_heading {
+    margin-bottom: 24px;
+}
+
+#business_description {
+    max-width: 850px;
+}
 
 .cards_space {
     display: grid;
@@ -163,7 +146,7 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     overflow-wrap: anywhere;
 }
 
-.title_section{
+.title_section {
     text-align: center;
 }
 
@@ -182,7 +165,9 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     margin-bottom: 0.75rem;
 }
 
-.content_card p:last-child { margin-bottom: 0; }
+.content_card p:last-child {
+    margin-bottom: 0;
+}
 
 .image_placeholder, .business_image {
     width: 100%;
@@ -200,24 +185,24 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     text-align: center;
 }
 
-.business_image { 
+.business_image {
     display: block;
-     object-fit: cover;
-     }
-
-.contact_list { 
-    margin: 0; 
-    padding: 0; 
-    list-style: none; 
-    color: var(--muted_color); 
+    object-fit: cover;
 }
 
-.contact_list li + li { 
-    margin-top: 10px; 
+.contact_list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted_color);
 }
 
-.hours_title { 
-    margin-top: 0px; 
+.contact_list li + li {
+    margin-top: 10px;
+}
+
+.hours_title {
+    margin-top: 0px;
 }
 
 #hours_card {
@@ -265,7 +250,8 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     border-radius: 12px;
 }
 
-/* Remplace this if store not have image in google street view */
+/* Replace this if the store does not have a Street View image. */
+
 /* .location_image {
     object-fit: cover;
 } */
@@ -277,9 +263,114 @@ a:focus-visible { outline: 3px solid var(--primary_color); outline-offset: 4px; 
     border-top: 1px solid var(--border_color);
 }
 
-.footer_space p { 
-    margin: 0; 
+.footer_space p {
+    margin: 0;
 }
 
 
+/* ========================================
+   ADMIN EDITING SYSTEM
+======================================== */
 
+
+/* Editable elements and groups */
+
+[data-edit], .editable_group {
+    outline: 2px solid var(--edit_color);
+    outline-offset: 3px;
+}
+
+[data-edit]:not([data-edit-mode="map"]) {
+    cursor: pointer;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.header_space > #business_name {
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* Editable groups */
+
+.editable_group {
+    outline-offset: 10px;
+}
+
+
+/* Focus and editing states */
+
+[data-edit]:focus-visible {
+    outline: 3px solid var(--primary_color);
+}
+
+[data-edit].is_editing {
+    outline: none;
+}
+
+
+/* Inline inputs */
+
+.inline_edit_input {
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    color: inherit;
+    text-align: inherit;
+    background: transparent;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 0;
+    outline: 2px solid var(--edit_color);
+    outline-offset: 3px;
+    min-width: 0;
+    max-width: 100%;
+}
+
+
+/* Textarea */
+
+textarea.inline_edit_input {
+    display: block;
+    width: 100%;
+    resize: vertical;
+}
+
+
+/* Hide editing borders */
+
+.hide_edit_borders [data-edit]:not(:focus-visible),
+.hide_edit_borders .editable_group {
+    outline: none;
+}
+
+
+/* Invisible element for measuring text width */
+
+.input_measure {
+    position: absolute;
+    visibility: hidden;
+    pointer-events: none;
+    white-space: pre;
+    font: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+}
+
+
+/* Empty editable elements */
+
+.empty_edit:not(.is_editing)::before {
+    content: "Añadir";
+    color: var(--muted_color);
+    font-size: 0.8em;
+}
+
+
+/* Map editing will require separate controls */
+
+[data-edit-mode="map"] {
+    outline: none;
+}

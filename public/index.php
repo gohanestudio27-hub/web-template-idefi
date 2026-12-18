@@ -1,5 +1,7 @@
 <?php
 
+define('STORE_PATH', __DIR__ . '/../storage/store.json');
+
 $action = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 
 if ($action === '') {
@@ -8,9 +10,7 @@ if ($action === '') {
 
 function get_json_data(): ?array {
 
-    $rutaArchivo = __DIR__ . '/../storage/store.json';
-
-    $content_json = file_get_contents($rutaArchivo);
+    $content_json = file_get_contents(STORE_PATH);
 
     if ($content_json === false) {
         http_response_code(500);
@@ -27,6 +27,7 @@ function get_json_data(): ?array {
         return null;
     }
 }
+
 
 switch ($action) {
 
@@ -50,6 +51,15 @@ switch ($action) {
         }
 
         require_once __DIR__ . '/../app/view/admin-page.php';
+        break;
+
+    case 'edit_element':
+         $store = get_json_data();
+
+        if ($store === null) {
+            break;
+        }
+        require_once __DIR__ . '/../app/control/edit_element.php';
         break;
 
     default:
