@@ -128,11 +128,8 @@ function edit_text(element) {
     input.addEventListener("keydown", (e) => {
 
         if (e.key === "Escape") {
-
             e.preventDefault();
-
             cancelled = true;
-
             input.blur();
 
         } else if (
@@ -141,7 +138,6 @@ function edit_text(element) {
         ) {
 
             e.preventDefault();
-
             input.blur();
 
         }
@@ -151,29 +147,33 @@ function edit_text(element) {
 
     // Restore the original element and update its content.
 
- input.addEventListener("blur", () => {
+input.addEventListener("blur", async () => {
 
     const value = !cancelled && input.checkValidity()
         ? input.value.trim()
         : current_value;
-
-    element.textContent = value;
-
-    element.classList.remove("is_editing");
-    element.classList.toggle("empty_edit", value === "");
+    let final_value = current_value;
 
     if (value !== current_value) {
+        input.disabled = true;
 
-        synchronize_text_fields(element, value);
+        try {
+            const result = await element_editing(element, value);
+            final_value = value;
+            synchronize_text_fields(element, value);
+            console.log(result.message);
 
+        } catch (error) {
+            console.error(error);
+            alert("No se pudo guardar el cambio.");
+        }
 
-         element_editing(element, value)
     }
+    element.textContent = final_value;
+    element.classList.remove("is_editing");
+    element.classList.toggle("empty_edit", final_value === "");
 
-       
-        // Future: send the validated field path and value to PHP here.
-
-    }, { once: true });
+}, { once: true });
 
     input.focus();
 
@@ -198,9 +198,7 @@ let selected_image = null;
 function edit_image(element) {
 
     selected_image = element;
-
     image_picker.value = "";
-
     image_picker.click();
 
 }
@@ -216,11 +214,8 @@ image_picker.addEventListener("change", () => {
     selected_image = null;
 
     if (!file || !element) return;
-
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
-
         alert("Selecciona una imagen JPG, PNG o WebP.");
-
         return;
 
     }

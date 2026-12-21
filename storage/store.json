@@ -1,55 +1,44 @@
-
-
 [
-
-{
-
-"store_name" : "Nombre del negocio",
-"store_name_page" : "El nombre de tu negocio",
-"description" : "Aquí podrás mostrar una descripción sobre tu negocio y sobre las labores que realizas",
-"more_information" : "Puedes agregar mas información sobre lo que haces aquí"
-
-},
-
-{
-"product_service" : [
-
-    { "product_service_title_1" : "Producto/servicio 1",
-      "product_service_description_1" : "Descripción del producto o servicio 1",
-      "product_service_img_1" : ""
+    {
+        "store_name": "Nombre del negocio",
+        "store_name_page": "El nombre de tu negocio",
+        "description": "Aquí podrás mostrar una descripción sobre tu negocio y sobre las labores que realizas",
+        "more_information": "Puedes agregar mas información sobre lo que haces aquí"
     },
-    { "product_service_title_2" : "Producto/servicio 2",
-      "product_service_description_2" : "Descripción del producto o servicio 2",
-      "product_service_img_2" : ""
+    {
+        "product_service": [
+            {
+                "product_service_title_1": "Producto/servicio 1",
+                "product_service_description_1": "Descripción del producto o servicio 1",
+                "product_service_img_1": ""
+            },
+            {
+                "product_service_title_2": "Producto/servicio 2",
+                "product_service_description_2": "Descripción del producto o servicio 2",
+                "product_service_img_2": ""
+            },
+            {
+                "product_service_title_3": "Producto/servicio 3",
+                "product_service_description_3": "Descripción del producto o servicio 3",
+                "product_service_img_3": ""
+            }
+        ]
     },
-    { "product_service_title_3" : "Producto/servicio 3",
-      "product_service_description_3" : "Descripción del producto o servicio 3",
-      "product_service_img_3" : ""
+    {
+        "store_img_1": "",
+        "store_img_2": "",
+        "store_img_3": ""
+    },
+    {
+        "phone_number": "por definir",
+        "whatsapp": "por definir",
+        "gmail": "por definir",
+        "social_media": "por definir",
+        "schedule_days": "Días y horas de atención del negocio.",
+        "Region_commune_street": "Región, comuna, calle"
+    },
+    {
+        "google_street_view": "https://www.google.com/maps/embed?pb=!4v1796168274576!6m8!1m7!1s9fe4PKKLb9QidKJJwcMTRQ!2m2!1d-34.64130364710458!2d-71.36769807636442!3f57.27996120567131!4f-1.6912039416642841!5f0.7820865974627469",
+        "google_maps": "https://maps.google.com/maps?q=Plaza+de+Armas+Santa+Cruz+Chile&z=17&output=embed"
     }
-
-]},
-
-{
-"store_img_1" : "",
-"store_img_2" : "",
-"store_img_3" : ""
-},
-
-{
-"phone_number" : "por definir",
-"whatsapp" : "por definir",
-"gmail" :  "por definir",
-"social_media"  : "por definir",
-"schedule_days" : "Días y horas de atención del negocio.",
-"Region_commune_street" : "Región, comuna, calle"
-},
-
-{
-"google_street_view" : "https://www.google.com/maps/embed?pb=!4v1796168274576!6m8!1m7!1s9fe4PKKLb9QidKJJwcMTRQ!2m2!1d-34.64130364710458!2d-71.36769807636442!3f57.27996120567131!4f-1.6912039416642841!5f0.7820865974627469",
-"google_maps" : "https://maps.google.com/maps?q=Plaza+de+Armas+Santa+Cruz+Chile&z=17&output=embed"
-}
-
-
-
 ]
-

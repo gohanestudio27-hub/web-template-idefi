@@ -1,5 +1,7 @@
 <?php
 
+include 'index.php';
+
 $business = $store[0] ?? [];
 $products = $store[1]['product_service'] ?? [];
 $gallery = $store[2] ?? [];
@@ -12,6 +14,18 @@ $escape = static function (string $value): string {
 
 // Escape a JSON Pointer segment (RFC 6901).
 $pointer = static fn ($key): string => str_replace(['~', '/'], ['~0', '~1'], (string) $key);
+
+
+session_start();
+
+$_SESSION['admin_is_log'] = false;
+
+if($_SESSION['admin_is_log'] == false){
+$action = "login";
+}
+
+
+
 
 ?>
 <!DOCTYPE html>
@@ -86,8 +100,8 @@ $pointer = static fn ($key): string => str_replace(['~', '/'], ['~0', '~1'], (st
 
             <p id="business_description"
                data-edit="/0/more_information"
-               data-edit-type="textarea"
-               data-edit_name="$store[0]['more_information']">
+               data-edit-type="textarea">
+        
 
                 <?= $escape($store[0]['more_information'] ?? '') ?>
 

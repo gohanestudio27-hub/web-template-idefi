@@ -17,7 +17,6 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
 }
 
 // Read the request body.
-
 $new_content = file_get_contents('php://input');
 $new_content_php = json_decode($new_content, true);
 
@@ -38,21 +37,16 @@ foreach ($route as $key) {
     if (!is_array($field) || !array_key_exists($key, $field)) {
         respond(400, false, 'El campo solicitado no existe.');
     }
-
     $field = &$field[$key];
-
 }
 
 // Prevent replacing an entire array with text.
 if (is_array($field)) {
-
     respond(400, false, 'No se puede modificar una estructura completa.');
-
 }
 
 // Update the selected field.
 $field = $new_content_php['new_value'];
-
 unset($field);
 
 // Encode and save the JSON file.

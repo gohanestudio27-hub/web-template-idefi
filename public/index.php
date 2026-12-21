@@ -4,9 +4,18 @@ define('STORE_PATH', __DIR__ . '/../storage/store.json');
 
 $action = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 
+
+session_start();
+
+$_SESSION['admin_is_log'] = false;
+
+if($_SESSION['admin_is_log'] == false){
+$action = "login";
+}
+
 if ($action === '') {
     $action = 'main-page';
-}
+};
 
 function get_json_data(): ?array {
 
@@ -61,6 +70,11 @@ switch ($action) {
         }
         require_once __DIR__ . '/../app/control/edit_element.php';
         break;
+
+    case 'login':
+         require_once __DIR__ . '/../app/view/sesion-page.php';
+         break;
+
 
     default:
         http_response_code(404);
