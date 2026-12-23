@@ -7,11 +7,6 @@ $action = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 
 session_start();
 
-$_SESSION['admin_is_log'] = false;
-
-if($_SESSION['admin_is_log'] == false){
-$action = "login";
-}
 
 if ($action === '') {
     $action = 'main-page';
@@ -53,16 +48,34 @@ switch ($action) {
 
     case 'admin':
 
-        $store = get_json_data();
+        $is_admin_logged = $_SESSION['admin_is_log'] = false;
 
-        if ($store === null) {
-            break;
-        }
+       if ($is_admin_logged !== true) {
+           header('Location: /login');
+          exit;
+      }
 
-        require_once __DIR__ . '/../app/view/admin-page.php';
-        break;
+       $store = get_json_data();
 
+       if ($store === null) {
+          break;
+      }
+
+       require_once __DIR__ . '/../app/view/admin-page.php';
+       break;
+       
     case 'edit_element':
+
+        if ($is_admin_logged !== true) {
+          http_response_code(401);
+          header('Content-Type: application/json');
+          echo json_encode([
+            'success' => false,
+            'message' => 'Sesión no válida.'
+        ]);
+        exit;
+    }
+
          $store = get_json_data();
 
         if ($store === null) {

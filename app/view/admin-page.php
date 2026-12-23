@@ -1,7 +1,5 @@
 <?php
 
-include 'index.php';
-
 $business = $store[0] ?? [];
 $products = $store[1]['product_service'] ?? [];
 $gallery = $store[2] ?? [];
@@ -16,16 +14,8 @@ $escape = static function (string $value): string {
 $pointer = static fn ($key): string => str_replace(['~', '/'], ['~0', '~1'], (string) $key);
 
 
+
 session_start();
-
-$_SESSION['admin_is_log'] = false;
-
-if($_SESSION['admin_is_log'] == false){
-$action = "login";
-}
-
-
-
 
 ?>
 <!DOCTYPE html>

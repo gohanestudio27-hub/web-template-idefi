@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,10 +17,7 @@
 <body>
 
 <header>
-<nav>
-  <button type="button" id="main_page_nav">Ir a la página principal</button> 
-</nav>
-
+<h1>Administración de tu sitio web</h1>
 </header>
 
 <h2 id="h2_text">Se requiere que inicie sesión para acceder a la página del administrador</h2>
@@ -29,24 +26,35 @@
 
 <section class="login_space">
 
-<form method="POST" action="index.php/">
+<form method="POST" action="/login">
 
+<div id="user_name input">
+<label>
+  Nombre de administrador:
+</label>
+<inpu>
+  <input type="text" name="admin_user_name" minlength="1" placeholder="Nombre" required>
+</inpu>
+</div>
+
+<div id="password_space">
 <label>
   Escriba su contraseña aquí:
 </label>
-<input type="password" minlength="8" placeholder="contraseña" required>
+<input type="password" name="password" minlength="8" placeholder="contraseña" required>
 <a href="  ">Olvidaste tu contraseña</a>
-<button type="button">Cambiar contraseña</button>
-<button type="submit">Iniciar sesión</button>
+</div>
 
-
+<button type="submit" id="submit_button">Iniciar sesión</button>
 
 </form>
 
 </section>
-
-
 </main>
+
+  <div id="return_main_page">
+  <button type="button" id="main_page">Ir a la página principal</button> 
+  </div>
 
   
 </body>
