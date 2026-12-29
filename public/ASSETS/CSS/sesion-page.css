@@ -52,6 +52,7 @@ h1 {
 label {
     margin: 2px;
     font-size: 19px;
+    word-spacing: 3px;
 }
 
 form {
@@ -121,4 +122,30 @@ form button:active {
 #main_page:active {
     background-color: rgb(245, 128, 50);
     transform: scale(0.95);
+}
+
+.input_error{
+        box-shadow: 0 0 0 2px rgb(255, 0, 0);
+}
+
+form input.input_error,
+form input.input_error:focus {
+    box-shadow: 0 0 0 2px rgb(205, 0, 0);
+}
+
+.login_error {
+    font-family: Arial, sans-serif;
+    margin: 6px 0;
+    color: rgb(180, 0, 0);
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.login_error[hidden] {
+    display: none;
+}
+
+form button:disabled {
+    opacity: 0.65;
+    cursor: wait;
 }

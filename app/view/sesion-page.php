@@ -26,29 +26,69 @@
 
 <section class="login_space">
 
-<form method="POST" action="/login">
+<form
+    id="login_form"
+    method="POST"
+    action="/login_system"
+>
 
-<div id="user_name input">
-<label>
-  Nombre de administrador:
-</label>
-<inpu>
-  <input type="text" name="admin_user_name" minlength="1" placeholder="Nombre" required>
-</inpu>
-</div>
+    <input
+        type="hidden"
+        name="csrf_token"
+        value="<?= htmlspecialchars(
+            $_SESSION['csrf_token'],
+            ENT_QUOTES,
+            'UTF-8'
+        ) ?>"
+    >
 
-<div id="password_space">
-<label>
-  Escriba su contraseña aquí:
-</label>
-<input type="password" name="password" minlength="8" placeholder="contraseña" required>
-<a href="  ">Olvidaste tu contraseña</a>
-</div>
+    <div id="user_name_input">
 
-<button type="submit" id="submit_button">Iniciar sesión</button>
+        <label for="input_admin_name">
+            Nombre de administrador:
+        </label>
+
+        <input
+            id="input_admin_name"
+            type="text"
+            name="admin_user_name"
+            placeholder="Nombre"
+            autocomplete="username"
+            maxlength="35"
+            required
+        >
+
+    </div>
+
+    <div id="password_space">
+
+        <label for="input_admin_password">
+            Contraseña:
+        </label>
+
+        <input
+            id="input_admin_password"
+            type="password"
+            name="password"
+            placeholder="Contraseña"
+            autocomplete="current-password"
+            required
+        >
+
+    </div>
+
+    <p
+        id="login_error"
+        class="login_error"
+        role="alert"
+        hidden
+    ></p>
+
+    <button type="submit" id="submit_button">
+        Iniciar sesión
+    </button>
 
 </form>
-
 </section>
 </main>
 
@@ -58,4 +98,6 @@
 
   
 </body>
+
+ <script src="ASSETS/JS/login.js"></script>
 </html>

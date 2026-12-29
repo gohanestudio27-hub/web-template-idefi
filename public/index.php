@@ -4,8 +4,26 @@ define('STORE_PATH', __DIR__ . '/../storage/store.json');
 
 $action = trim(parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH), '/');
 
+$is_https = isset($_SERVER['HTTPS'])
+    && $_SERVER['HTTPS'] !== 'off';
+
+ini_set('session.use_strict_mode', '1');
+ini_set('session.use_only_cookies', '1');
+
+session_set_cookie_params([
+    'lifetime' => 0,
+    'path' => '/',
+    'secure' => $is_https,
+    'httponly' => true,
+    'samesite' => 'Lax'
+]);
 
 session_start();
+
+$is_admin_logged = (
+    ($_SESSION['admin_is_log'] ?? false) === true
+    && isset($_SESSION['admin_id'])
+);
 
 
 if ($action === '') {
@@ -48,46 +66,58 @@ switch ($action) {
 
     case 'admin':
 
-        $is_admin_logged = $_SESSION['admin_is_log'] = false;
+      if (!$is_admin_logged) {
+        header('Location: /login');
+        exit;
+        }
 
-       if ($is_admin_logged !== true) {
-           header('Location: /login');
-          exit;
-      }
+     $store = get_json_data();
 
-       $store = get_json_data();
+     if ($store === null) {
+        break;
+     }
 
-       if ($store === null) {
-          break;
-      }
-
-       require_once __DIR__ . '/../app/view/admin-page.php';
-       break;
+     require_once __DIR__ . '/../app/view/admin-page.php';
+     break;
        
     case 'edit_element':
 
-        if ($is_admin_logged !== true) {
-          http_response_code(401);
-          header('Content-Type: application/json');
-          echo json_encode([
+      if (!$is_admin_logged) {
+
+        http_response_code(401);
+        header('Content-Type: application/json; charset=utf-8');
+
+        echo json_encode([
             'success' => false,
             'message' => 'Sesión no válida.'
         ]);
+
         exit;
-    }
+       }
 
-         $store = get_json_data();
+       $store = get_json_data();
 
-        if ($store === null) {
-            break;
-        }
-        require_once __DIR__ . '/../app/control/edit_element.php';
+      if ($store === null) {
         break;
+      }
+
+      require_once __DIR__ . '/../app/control/edit_element.php';
+      break;
 
     case 'login':
-         require_once __DIR__ . '/../app/view/sesion-page.php';
-         break;
 
+      if ($is_admin_logged) {
+         header('Location: /admin');
+         exit;
+     }
+
+      require_once __DIR__ . '/../app/view/sesion-page.php';
+       break;
+
+    case 'login_system':
+
+      require_once __DIR__ . '/../app/control/login_system.php';
+      exit;
 
     default:
         http_response_code(404);
